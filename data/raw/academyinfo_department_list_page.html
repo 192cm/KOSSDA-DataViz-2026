@@ -1,0 +1,782 @@
+
+
+
+
+
+
+
+
+
+
+
+ <!DOCTYPE html>
+<html lang="ko">
+<head>
+	<title>
+	
+		
+		
+		자료실
+		
+		
+		
+	
+</title>
+	
+    <meta charset="UTF-8">
+   <!--  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0"> -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta content="noindex" name="robots" />
+    <meta name="description" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="메인 | 대학알리미">
+    <meta name="twitter:url" content="http://www.academyinfo.go.kr/">
+    <meta name="twitter:image" content="/resources/images/favicon/share.png">
+    <meta name="twitter:description" content="">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
+
+   <!-- S: 181017 | 파비콘 이미지 교체 및 주석처리 -->
+    <link rel="shortcut icon" href="/resources/images/favicon/favicon.ico">
+
+	<!-- Vendors CSS -->
+	<link rel="stylesheet" href="/vendors/swiper-4.1.6/css/swiper.css">
+	<link rel="stylesheet" href="/vendors/jquery-ui-1.12.1.custom/jquery-ui.structure.min.css">
+	<!-- // Vendors CSS -->
+
+    <link rel="stylesheet" href="/resources/css/reset.css">
+    <link rel="stylesheet" href="/resources/css/layout.css">
+    <link rel="stylesheet" href="/resources/css/ui.css">
+
+    <link rel="stylesheet" href="/resources/css/guide.css">
+
+	<!-- Vendors JS -->
+	<script src="/vendors/jquery-3.3.1/jquery-3.3.1.min.js"></script>
+	<script src="/vendors/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+    <script src="/vendors/swiper-4.1.6/js/swiper.min.js"></script>
+	<!-- // Vendors JS -->
+	
+	<!-- RealGrid JS -->
+	<!-- RealGrid JS 워터마크 있는 버전(개발용)-->
+	<!--
+	<script type="text/javascript" src="/scripts/realgridjs-lic.js"></script> 
+	<script type="text/javascript" src="/scripts/realgridjs_eval.1.1.32.min.js"></script>
+	<script type="text/javascript" src="/scripts/realgridjs-api.1.1.32.js"></script>
+	<script type="text/javascript" src="/scripts/jszip.min.js"></script>
+	<script type="text/javascript" src="/scripts/realgridWrapper.js"></script>
+	 -->
+	<!-- RealGrid JS 워터마크 있는 버전(개발용)-->
+	<!-- RealGrid JS 워터마크 없는 버전(운영용)-->	
+	<!-- --> 
+	<script type="text/javascript" src="/scripts/realgridjs-lic.js"></script>
+	<script type="text/javascript" src="/scripts/realgridjs.1.1.32.min.js"></script>
+	<script type="text/javascript" src="/scripts/realgridjs-api.1.1.32.js"></script>
+	<script type="text/javascript" src="/scripts/jszip.min.js"></script>
+	<script type="text/javascript" src="/scripts/realgridWrapper.js"></script>
+	
+	<!-- RealGrid JS 워터마크 없는 버전(운영용)-->
+	<!-- RealGrid JS -->
+	
+	<!-- Search JS -->
+	<script src="/search/js/akc.js"></script>
+	<!-- //Search JS -->
+
+	<script src="/resources/js/common_p.js"></script> 
+	
+	<script src="/js/common.js"></script>
+	<script type="text/javascript" src="/js/jquery.twbsPagination.js"></script>
+	
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<script type="text/javascript">
+$(document).ready(function() {
+});
+
+function fn_go_detail(ntce_sntc_sno){
+	var url =location.href;
+	var urlgb=url.substr( url.indexOf('/brd/') ,13);
+	location.href=urlgb+"selectDetail.do?ntce_sntc_sno="+ntce_sntc_sno+"&bbs_gubun=rfbr";
+}
+
+function fn_go_list(){
+	var url =location.href;
+	var urlgb=url.substr( url.indexOf('/brd/') ,13);
+	location.href=urlgb+"selectListLink.do?bbs_gubun=rfbr";;
+}
+function fn_file_down(atch_file_no){
+	$("#atch_file_no").val(atch_file_no);
+	$("#frm").attr("target","filedown");
+	$("#frm").attr("action","/file/FileDown.do");
+	$("#frm").submit();
+	
+}
+</script>
+
+	
+	<script type="text/javascript">
+	$(document).ready(function() { 
+		//검색창 엔터키
+		$("#srchKwd").keyup(function(){
+			if( event.keyCode == 13 ){
+				dftSrch($("#srchKwd").val());
+			}
+		})
+		
+		//검색버튼 클릭액션
+		$("#searchBtn").click(function() {
+			if( $("#srchKwd").val() == "" ){
+				alert("검색어를 입력해주세요.");
+				return ;
+			}
+			$("#kwd").val( $("#srchKwd").val() );
+			$("#searchfrm").submit();
+		});
+	});
+	
+	function dftSrch( kwd ){
+		if( kwd == "" ){
+			alert("검색어를 입력해주세요.");
+			return false;
+		}else{
+			$("#kwd").val(kwd);
+			$("#searchfrm").submit();
+		}
+	}
+	</script>
+</head>
+<body>    
+	<form name="reportFrm" id="reportFrm" method="post">
+		<input type="hidden" id="paramSvyYr" name="paramSvyYr" value=""/><!-- 공시년도 -->
+        <input type="hidden" id="paramMjrItem1" name="paramMjrItem1" value="00" /><!-- 전공/학과 선택값(대분류) -->
+        <input type="hidden" id="paramFormClftCd" name="paramFormClftCd" value="10" /><!-- 통합비교검색 -->
+        <input type="hidden" id="paramItemId" name="paramItemId" value=""/><!-- 항목 선택값 -->
+        <input type="hidden" id="paramSchlDivCd" name="paramSchlDivCd" value=""/><!-- 학교구분 -->
+        <input type="hidden" name="paramItemDivCd" value="01"/><!-- 대항목 (5개)-->
+        <input type="hidden" name="paramDiv" value="A"/><!-- 검색조건 -->
+        <input type="hidden" name="paramItemTimeCd" value=""/><!-- 공시시기 -->
+        <input type="hidden" name="paramItemDetailDivCd" value=""/><!-- 상세항목별 항목단위(13개) -->
+        <input type="hidden" name="paramSchlKindCd" value="99"/><!-- 유형 선택값 -->
+        <input type="hidden" name="paramSchlEstabCd" value="99"/><!-- 설립 선택값 -->
+        <input type="hidden" name="paramZoneCd" value="99"/><!-- 지역 선택값 -->
+        <input type="hidden" name="paramSortItem" value="SCHL_NM" /><!-- 정렬아이템 -->
+        <input type="hidden" name="paramSortMethod" value="ASC" /><!-- 정렬방법 -->
+        <input type="hidden" name="paramMjrCd" value="00" /><!-- 전공/학과 선택값(임시) -->
+        <input type="hidden" id="paramMjrItem2" name="paramMjrItem2" value="00" /><!-- 전공/학과 선택값(중분류) -->
+        <input type="hidden" id="paramMjrItem3" name="paramMjrItem3" value="00" /><!-- 전공/학과 선택값(소분류) -->
+        <input type="hidden" id="paramMjrItem4" name="paramMjrItem4" value="00" /><!-- 전공/학과 선택값(전공/학과) -->
+        <input type="hidden" name="paramMjrItem1Act" value="N" /><!-- 대분류(계열) 활성여부 -->
+		<input type="hidden" name="paramMjrItem4Act" value="N" /><!-- 전공/학과 활성여부 -->
+        <input type="hidden" name="paramMjrUsStp" value="0" /><!-- 계열 및 전공/학과 사용여부 -->
+        <input type="hidden" name="paramSearchItem" value="SEARCH_SCHL_NM" /><!-- 학교/학과명 선택여부 -->
+        <input type="hidden" name="tabIdx" value="" /><!-- 탭 -->
+        <input type="hidden" name="pageIdx" value="" /><!-- 하위메뉴 layout.jsp -->
+         	
+	</form>
+	<div class="app">
+	
+		
+	
+
+
+
+
+
+ <form name="searchfrm" id="searchfrm" method="post" action="/search/search.do">
+ 	<input type="hidden" name="kwd" id="kwd" value="" />
+ </form>
+		<div class="header-wrap sub">
+            <div class="gnb-wrap">
+				<div class="gnb-top">
+					<div class="inner-wrap">
+						<div class="skip-nav-wrap">
+							<a href="#contentsWrap">본문 바로가기</a>
+						</div>
+						<h1><a href="/index.do"><img src="/resources/images/common/comm_gnb_ci.png" alt="대학알리미"></a></h1>
+						
+	                        <div class="search-wrap">
+								<!-- NOTICE : div.search-input-wrap의 show-auto-complete 추가시에만 자동완성 리스트 노출됨 -->
+	                            <div class="search-input-wrap">
+	        						<input type="text" id="srchKwd" placeholder="예) ○○대학교 등록금' 또는 '○○대학교 △△학과 장학금'" autocomplete="off">
+	        						<button type="button" class="btn-search" id="searchBtn">검색</button>
+									<div class="auto-complete-wrap" style="z-index:30;">
+										<ul class="auto-complete-list">
+										</ul>
+									</div>
+	        					</div>
+	    						<div class="rank-list-wrap">
+	    							
+
+
+
+<!-- 일간검색어 -->
+<div class="swiper-container">
+	<ul class="rank-list swiper-wrapper">
+
+				<li class="swiper-slide"><a href="javascript:void(0);" title="취업률" onclick="dftSrch('취업률')"><span class="num">1</span><span class="value">취업률</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="연세대학교" onclick="dftSrch('연세대학교')"><span class="num">2</span><span class="value">연세대학교</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="경상국립대학교" onclick="dftSrch('경상국립대학교')"><span class="num">3</span><span class="value">경상국립대학교</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="서울대학교" onclick="dftSrch('서울대학교')"><span class="num">4</span><span class="value">서울대학교</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="성균관대학교" onclick="dftSrch('성균관대학교')"><span class="num">5</span><span class="value">성균관대학교</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="충남대학교" onclick="dftSrch('충남대학교')"><span class="num">6</span><span class="value">충남대학교</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="경북대학교" onclick="dftSrch('경북대학교')"><span class="num">7</span><span class="value">경북대학교</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="간호학과" onclick="dftSrch('간호학과')"><span class="num">8</span><span class="value">간호학과</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="고려대학교" onclick="dftSrch('고려대학교')"><span class="num">9</span><span class="value">고려대학교</span></a></li>			
+			
+				<li class="swiper-slide"><a href="javascript:void(0);" title="경희대학교" onclick="dftSrch('경희대학교')"><span class="num">10</span><span class="value">경희대학교</span></a></li>			
+			
+	</ul>
+
+</div>
+<!-- //일간검색어 -->
+<!-- 주간검색어 -->
+<div class="rank-layer-wrap">
+	<div class="rank-layer-inner-wrap">
+		<span class="rank-layer-title">주간 검색어</span>
+		<ul class="rank-list">
+
+				<li><a href="javascript:void(0);" title="취업률" onclick="dftSrch('취업률')"><span class="num">1</span><span class="value">취업률</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="연세대학교" onclick="dftSrch('연세대학교')"><span class="num">2</span><span class="value">연세대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="경상국립대학교" onclick="dftSrch('경상국립대학교')"><span class="num">3</span><span class="value">경상국립대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="서울대학교" onclick="dftSrch('서울대학교')"><span class="num">4</span><span class="value">서울대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="성균관대학교" onclick="dftSrch('성균관대학교')"><span class="num">5</span><span class="value">성균관대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="충남대학교" onclick="dftSrch('충남대학교')"><span class="num">6</span><span class="value">충남대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="경북대학교" onclick="dftSrch('경북대학교')"><span class="num">7</span><span class="value">경북대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="간호학과" onclick="dftSrch('간호학과')"><span class="num">8</span><span class="value">간호학과</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="고려대학교" onclick="dftSrch('고려대학교')"><span class="num">9</span><span class="value">고려대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="경희대학교" onclick="dftSrch('경희대학교')"><span class="num">10</span><span class="value">경희대학교</span></a></li>
+			
+		</ul>
+	</div>
+<!-- //주간검색어 -->
+<!-- 월간검색어 -->
+	<div class="rank-layer-inner-wrap">
+		<span class="rank-layer-title">월간 검색어</span>
+		<ul class="rank-list">
+
+				<li><a href="javascript:void(0);" title="경상국립대학교" onclick="dftSrch('경상국립대학교')"><span class="num">1</span><span class="value">경상국립대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="충남대학교" onclick="dftSrch('충남대학교')"><span class="num">2</span><span class="value">충남대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="취업률" onclick="dftSrch('취업률')"><span class="num">3</span><span class="value">취업률</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="건국대학교" onclick="dftSrch('건국대학교')"><span class="num">4</span><span class="value">건국대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="성균관대학교" onclick="dftSrch('성균관대학교')"><span class="num">5</span><span class="value">성균관대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="구미대학교" onclick="dftSrch('구미대학교')"><span class="num">6</span><span class="value">구미대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="강원대학교" onclick="dftSrch('강원대학교')"><span class="num">7</span><span class="value">강원대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="연세대학교" onclick="dftSrch('연세대학교')"><span class="num">8</span><span class="value">연세대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="한양대학교" onclick="dftSrch('한양대학교')"><span class="num">9</span><span class="value">한양대학교</span></a></li>
+			
+				<li><a href="javascript:void(0);" title="단국대학교" onclick="dftSrch('단국대학교')"><span class="num">10</span><span class="value">단국대학교</span></a></li>
+			
+			
+		</ul>
+	</div>
+<!-- //월간검색어 -->
+</div>
+	    						</div>
+	                        </div>
+                        
+	                     <div class="lang-wrap">
+	                        <a href="/index.do?lang=ko"  class="active"  >KOR</a>
+	                        <a href="/index.do?lang=en"  >ENG</a>
+	                        <a href="/index.do?lang=zh"  >CHN</a>
+	                    </div>
+                    </div>
+				</div>
+				<!--메뉴시작 -->
+				
+					
+				
+
+
+
+
+
+    <script>
+    	function fn_ready(){
+    		alert("준비중입니다.");
+    	}
+    	$(document).ready(function() {
+        	gnf_add_favrt_cnt();
+    	});    	
+    </script>	
+	        
+              	
+              	
+              	
+              	
+              		
+              	    
+				<div class="gnb-bottom">
+					<div class="gnb-list-wrap">
+						<div class="inner-wrap">
+							<ul class="gnb-list">
+								<li>
+									<a href="/intro/intro0300/intro.do"  >대학알리미</a>
+									<ul>
+										<li><a  href="/intro/intro0300/intro.do">대학알리미란?</a></li>
+										<li><a  href="/intro/intro0310/intro.do">관련법령</a></li>
+										<li><a  href="/intro/intro0320/intro.do">공시항목</a></li>
+										<li><a  href="/intro/intro0330/intro.do">공시대상대학</a></li>
+									</ul>
+								</li>
+								<li>
+									<a  href="/pubinfo/pubinfo0360/selectListLink.do">공시정보</a>
+									<ul>
+										<li><a  href="/pubinfo/pubinfo0360/selectListLink.do">지역별 정보</a></li>
+										<li><a  href="/pubinfo/pubinfo0370/selectListLink.do?gubun=schl">비교하기</a></li>
+										<li><a  href="/pubinfo/pubinfo0410/selectListLink.do">사립대학재정회계지표</a></li>
+										<li><a   href="/pubinfo/pubinfo0910/list.do">우리 대학 경쟁력</a></li>
+										<li>
+											
+												
+													<a   href="/main/main2130/doInit.do">대학주요정보</a> 
+												
+												
+											
+										</li>
+									</ul>
+								</li>
+								<li>
+									<a  href="/mjrinfo/mjrinfo0430/doInit.do">학과정보</a>
+									<ul>
+										<li><a    href="/mjrinfo/mjrinfo0430/doInit.do">대학별 학과정보</a></li>
+										
+											<li><a    href="/mjrinfo/mjrinfo1500/doInit.do">특성화 학과정보</a></li>
+											
+										<li><a    href="/mjrinfo/mjrinfo0450/doInit.do">키워드별 학과정보</a></li>
+										
+											<li><a    href="/mjrinfo/mjrinfo0460/doInit.do">표준분류 정보</a></li>
+											
+									</ul>
+								</li>
+								
+								<li>
+									<a class="active" href="/brd/brd0480/selectListLink.do?bbs_gubun=notice">게시판</a>
+									<ul>
+										<li><a     href="/brd/brd0480/selectListLink.do?bbs_gubun=notice">공지사항</a></li>
+										<li><a     href="/brd/brd0500/selectListLink.do">FAQ</a></li>
+										<li><a  	 href="/brd/brd0520/selectListLink.do">자료실</a></li>
+										<li><a  	 href="/brd/brd0600/selectListLink.do">대학캐스트</a></li>
+
+									</ul>
+								</li>
+								
+							</ul>
+							<!-- S: 180905 수정 : 헤더 유틸 버튼 "이용방법" 추가 -->
+							<div class="util-btn-wrap">
+								<a href="/pubinfo/pubinfo0370/selectListLink.do?gubun=schl" class="util-btn-favorite">관심/비교<span id="favor_cnt"></span></a>
+					 			
+									<a href="/brd/brd2080/selectListLink.do" class="util-btn-term">용어</a>
+									<a title="새창 열림" href="javascript:gnf_pop_srchguide();" class="util-btn-usage">검색가이드</a>
+								
+							</div>
+							<!-- E: 180905 수정 : 헤더 유틸 버튼 "이용방법" 추가 -->
+						</div>
+					</div>
+					<hr />
+				</div>
+				<!--메뉴끝-->
+            </div>
+        </div>
+ 
+	<div id="contentsWrap" class="contents-wrap">
+		
+			
+		
+
+
+
+
+
+    <script>
+    	$(document).ready(function() {
+    	//	var menu_select2=location.pathname.split("/")[1];
+    	//	makeMenuSelect2(menu_select2);
+    		
+    		$( "#menu_select1" ).selectmenu({
+    			  change: function( event, ui ) {
+    				  if( $("#menu_select2").length > 0){
+	    				  var selectHtml =$("#"+$(this).val()).html();
+	    		    	  $("#menu_select2").html( selectHtml ); 
+	    		    	  $("#menu_select2").selectmenu( "refresh" );
+    				  }
+    			  }
+    		});
+    		$( "#menu_select2" ).selectmenu({
+    			  change: function( event, ui ) {
+    				  if( $(this).val() == ""){
+    					  alert("준비중입니다.");
+    					  return false;
+    				  }
+    				  location.href=$(this).val();
+
+    			  }
+    		});
+    	
+    	});  
+    </script>
+                <div class="breadcrumb-wrap">
+                <div class="inner-wrap">
+                	
+                	
+                	
+                	
+                		
+                	                	
+                	
+
+                    <ol class="breadcrumb-list">
+                        <li class="home"><a href="/index.do">홈</a></li>
+                       
+	                        <li>
+								<span class="ui-select-wrap">
+									<select class="ui-select" id="menu_select1"  >
+										
+										
+										
+											
+											<option value="intro"  >대학알리미</option>
+											<option value="pubinfo"  >공시정보</option>
+											<option value="mjrinfo"  >학과정보</option>
+											<option value="brd"  selected="selected"  >게시판</option>										
+										
+											
+									</select>
+								</span>
+							</li> 
+							 
+	                        <li>
+								<span class="ui-select-wrap">
+									<select class="ui-select" id="menu_select2" >
+										
+										 
+										
+										
+											
+											    <!--2021.01.26 한지한 수정. SR3321 요청으로 공지사항 url 수정-->
+												<option  value="/brd/brd0480/selectListLink.do?bbs_gubun=notice">공지사항</option>
+												<option     value="/brd/brd0500/selectListLink.do">FAQ</option>
+												<option  selected="selected"    value="/brd/brd0520/selectListLink.do">자료실</option>
+												<option    value="/brd/brd0600/selectListLink.do">대학캐스트</option>
+											
+										
+											
+									</select>
+								</span>
+								<span style="display: none;">
+									<select id="intro">
+										<option value="/intro/intro0300/intro.do">대학알리미란?</option>
+										<option value="/intro/intro0310/intro.do">관련법령</option>
+										<option value="/intro/intro0320/intro.do">공시항목</option>
+										<option value="/intro/intro0330/intro.do">공시대상대학</option>
+									</select>
+									<select  id="pubinfo" >
+										<option value="/pubinfo/pubinfo0360/selectListLink.do">지역별 정보</option> 
+										<option value="/pubinfo/pubinfo0370/selectListLink.do?gubun=schl">비교하기</option>
+										<option value="/pubinfo/pubinfo0410/selectListLink.do">사립대학재정회계지표</option>
+										<option value="/pubinfo/pubinfo0910/list.do">우리 대학 경쟁력</option>
+										
+											<option value="/main/main2130/doInit.do">대학주요정보</option>  
+										
+									</select>
+									<select  id="mjrinfo" >
+										<option value="/mjrinfo/mjrinfo0430/doInit.do">대학별 학과정보</option>
+										<option value="/mjrinfo/mjrinfo1500/doInit.do">특성화 학과정보</option>
+										<option value="/mjrinfo/mjrinfo0450/doInit.do">키워드별 학과정보</option>
+										
+											<option value="/mjrinfo/mjrinfo0460/doInit.do">표준분류 정보</option>
+											
+									</select>
+									
+										<select id="brd" >
+											<option value="/brd/brd0480/selectListLink.do?bbs_gubun=notice">공지사항</option>
+											<option value="/brd/brd0500/selectListLink.do">FAQ</option>
+											<option value="/brd/brd0520/selectListLink.do">자료실</option>
+											<option value="/brd/brd0600/selectListLink.do">대학캐스트</option>
+										</select>
+									
+								</span>
+							</li>
+							
+                    </ol>
+                </div>
+            </div>
+		
+			<div class="contents-inner-wrap">
+			<form id="frm" name="frm" action="/brd/brd0520/selectDetail.do?ntce_sntc_sno=160&amp;bbs_gubun=rfbr&amp;no=19" method="post">
+	        <input type="hidden" id="pageindex" name="pageindex" value=""/>
+	        <input type="hidden" id="pageindex" name="pageindex" value=""/>
+	        <input type="hidden" id="bbs_gubun" name="bbs_gubun" value="rfbr" />
+	        <input type="hidden" id="atch_file_no" name="atch_file_no" value="" />
+                <div class="inner-wrap">
+                    <h2 class="page-title">
+                    	
+                    		
+                    		
+                    		자료실
+                    		
+                    		
+                    		
+                    	
+                    </h2>
+					<div class="bbs-detail-header-wrap">
+						<h3 class="bbs-detail-header">
+							<!-- <span class="bbs-notice">[공지]</span> 2018년 대학정보공시 지치서 탑재 -->
+                    		
+							
+							2024년 하반기 기준 학교별 학부/과(전공) 리스트(2024.10.07.기준)
+							<span class="bbs-number">
+							No.
+							
+								19
+							 
+							 
+							</span>
+						</h3>
+					</div>
+                    
+					<div class="tbl-wrap">
+						<table class="tbl-row tbl-bbs">
+							<caption>2024년 하반기 기준 학교별 학부/과(전공) 리스트(2024.10.07.기준)</caption>
+							<colgroup>
+								<col style="width: 180px">
+								<col>
+								<col style="width: 180px">
+								<col>
+							</colgroup>
+							<tbody>
+								<tr>
+
+									<th scope="row" >이메일</th>
+									<td colspan="3"></td>
+								</tr>
+								<tr>
+									<th scope="row">작성일</th>
+									<td>2024-10-07</td>
+									<th scope="row">조회수</th>
+									<td>6388</td>
+								</tr>
+								
+								 	
+								<tr>
+									<th scope="row">첨부파일</th>
+									<td colspan="3">
+										
+	                                    <p><a href="#none" onclick="fn_file_down('4580256')" class="attach-file">학교별 교육편제단위 정보_20241007기준.xlsx</a></p>
+	                                    
+									</td>
+								</tr>
+								
+								<tr>
+									<td colspan="4" class="bbs-contents"><p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; color: rgb(0, 0, 0);">안녕하세요.</span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; color: rgb(0, 0, 0);"><br style="box-sizing: border-box;"></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box;"><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; color: rgb(0, 0, 0);">한국</span><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; color: rgb(0, 0, 0);">대학교육</span><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; color: rgb(0, 0, 0);">협의회&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; font-family: '맑은 고딕'; color: rgb(0, 0, 0);">대학정보공시센터입니다.</span></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; letter-spacing: -0.65px; color: rgb(0, 0, 0);"><br style="box-sizing: border-box;"></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; letter-spacing: -0.65px; color: rgb(0, 0, 0);">2024년 하반기 대학 교육편제단위 조사를 통해 수합된 2024년&nbsp;공시 대상 학교별 학부/과(전공)</span><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; letter-spacing: -0.65px; color: rgb(0, 0, 0);">&nbsp;리스트를 안내합니다. (자료기준일: 2024.10.07.)</span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; letter-spacing: -0.65px; color: rgb(0, 0, 0);"><br style="box-sizing: border-box;"></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-family: '맑은 고딕'; font-size: 10pt; letter-spacing: -0.65px; color: rgb(0, 0, 0);">감사합니다.</span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-size: 10pt; font-family: '맑은 고딕'; color: rgb(0, 0, 0);"><br style="box-sizing: border-box;"></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; font-size: 10pt; font-family: '맑은 고딕'; color: rgb(0, 0, 0);"><br style="box-sizing: border-box;"></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: 0pt; font-family: '맑은 고딕';">1.&nbsp;</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">본 파일에 기재된&nbsp;</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">&lsquo;</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">학부</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">/</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">과</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">(</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">전공</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">)&rsquo;</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">의 목록은 대학정보공시 및 통계를 위해 관리하고 있는 교육편제단위로</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">,&nbsp;</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">폐과 등도 포함하고 있어</span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">&nbsp; &nbsp;현재 대학에서&nbsp;</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; font-family: '맑은 고딕';">실제 모집</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: 0pt; font-family: '맑은 고딕';">‧</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; font-family: '맑은 고딕';">운영하고 있는 학부</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: 0pt; font-family: '맑은 고딕';">/</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; font-family: '맑은 고딕';">과</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: 0pt; font-family: '맑은 고딕';">(</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; font-family: '맑은 고딕';">전공</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: 0pt; font-family: '맑은 고딕';">)&nbsp;</span><span style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; font-family: '맑은 고딕';">현황과 다를 수 있습니다</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -18.4pt; color: rgb(0, 0, 0); font-size: 10pt; letter-spacing: 0pt; font-family: '맑은 고딕';">.</span></p>
+<p style="margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; letter-spacing: 0pt; font-family: '맑은 고딕';">&nbsp; 1-1.&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; letter-spacing: 0.6pt; font-family: '맑은 고딕';">또한</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; letter-spacing: 0.6pt; font-family: '맑은 고딕';">,&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; letter-spacing: 0.2pt; font-family: '맑은 고딕';">교육편제단위 정보는 대학의 요청에 따라 변동될 가능성이 있으므로</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';">,</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; font-family: '맑은 고딕';">&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; font-family: '맑은 고딕';">활용 시 자료 기준일을 반드시 확인하시기 바랍니다</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -18.4pt; letter-spacing: 0pt; font-family: '맑은 고딕';">.</span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box;"><span lang="EN-US" style="box-sizing: border-box; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';"><br style="box-sizing: border-box;"></span></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box;"><span lang="EN-US" style="box-sizing: border-box; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';"><br style="box-sizing: border-box;"></span></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: 0pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">2.&nbsp;</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">학부</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">/</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">과</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">(</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">전공</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">)&nbsp;</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">목록의&nbsp;</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">&lsquo;</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">표준분류계열</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">&rsquo;</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">은 교육목표</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">,&nbsp;</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">교육과정 등 교육 속성에 기반하여 분류하며</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">,&nbsp;</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.9pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">교육편제단위 조사 및 표준분류&nbsp;</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">심의위원회 등을 통해</span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.6pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';"></span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">&nbsp; &nbsp;확정되는 계열&nbsp;</span><span style="box-sizing: border-box;"><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">체계입니</span><span style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">다</span><span lang="EN-US" style="box-sizing: border-box; text-indent: -25pt; font-size: 10pt; letter-spacing: -0.3pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">.&nbsp;</span></span><span style="box-sizing: border-box; text-indent: -18.4pt; font-size: 10pt; font-family: '맑은 고딕'; color: rgb(0, 0, 0);">다만<span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt;">,</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt;">&nbsp;</span></span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt; font-family: '맑은 고딕';"><span style="box-sizing: border-box; color: rgb(255, 0, 0);">표준분류계열</span></span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">은&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">대학이</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">관련 법</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">*</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.1pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">에&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">따라&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">학칙</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">으로 정하여</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">수여하고 있는 학위&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.5pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">정보와는 일치하지 않을 수 있습니다</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; text-indent: -28pt; letter-spacing: -0.5pt; font-family: '맑은 고딕'; color: rgb(255, 0, 0);">.</span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box;"><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">&nbsp; &nbsp;*&nbsp;</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">｢</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">고등교육법</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">｣&nbsp;</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">제</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">6</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">조 및 같은 법 시행령 제</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">4</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">조제</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">1</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">항제</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">4</span><span style="box-sizing: border-box; letter-spacing: -0.5pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">호에</span><span lang="EN-US" style="box-sizing: border-box; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">&nbsp;</span><span style="box-sizing: border-box; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">따라 수여하는 학위의 종류 및 표기방법은 대학이 학칙으로 정함</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">.</span></span></p>
+<p style="line-height: 20.8px; margin-right: 0px; margin-left: 0px; box-sizing: border-box; padding: 0px; color: rgb(94, 94, 94); font-family: Lato, 'Noto Sans KR', sans-serif; font-size: 13px; letter-spacing: -0.65px; background-color: rgb(255, 255, 255);"><span style="box-sizing: border-box;"><span lang="EN-US" style="box-sizing: border-box; letter-spacing: 0pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">&nbsp; 2-1.&nbsp;</span><span style="box-sizing: border-box; letter-spacing: -0.1pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">이에</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.1pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';">,&nbsp;</span><span style="box-sizing: border-box; letter-spacing: -0.1pt; font-size: 10pt; color: rgb(255, 0, 0); font-family: '맑은 고딕';">인사</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.1pt; font-size: 10pt; color: rgb(255, 0, 0); font-family: '맑은 고딕';">,&nbsp;</span><span style="box-sizing: border-box; letter-spacing: -0.1pt; font-size: 10pt; color: rgb(255, 0, 0); font-family: '맑은 고딕';">취업 등 특수목적을 위해 표준분류&nbsp;</span><span style="box-sizing: border-box; letter-spacing: -0.3pt; font-size: 10pt; color: rgb(255, 0, 0); font-family: '맑은 고딕';">정보를 사용하는 경우</span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.2pt; font-size: 10pt; color: rgb(255, 0, 0); font-family: '맑은 고딕';">&nbsp;</span><span style="box-sizing: border-box; letter-spacing: -0.2pt; font-size: 10pt; color: rgb(0, 0, 0); font-family: '맑은 고딕';"><span style="box-sizing: border-box; color: rgb(255, 0, 0);">본 유의사항에 안내된 내용을 확인하시어 활용</span>하시기 바랍니다</span></span><span lang="EN-US" style="box-sizing: border-box; letter-spacing: -0.2pt; font-size: 10pt; color: rgb(0, 0, 255); font-family: '맑은 고딕';"><span style="box-sizing: border-box; color: rgb(0, 0, 0);">.</span></span></p></td>
+								</tr>
+							</tbody>
+							<tfoot>
+                                <tr>
+                                	<td colspan="4">
+		                                									
+											<span class="bbs-prev">다음</span><a href="#none" onclick="fn_go_detail('161')">학교 개황 리스트(2024.10.07.기준)</a>
+			                                 
+		                                				                             										
+									</td>
+                                </tr>
+                               <tr>		
+                               	<td colspan="4">							
+	                                									
+	                                   <span class="bbs-next">이전</span><a href="#none" onclick="fn_go_detail('159')">2024년 8월 공시 강사강의료 분석 결과</a>
+	                                
+	                                											
+                                  </td>
+                               </tr>
+							</tfoot>
+						</table>
+						<div class="btn-wrap text-center">
+							<a href="#none" class="btn btn-lg btn-primary-bg" onclick="fn_go_list()">목록</a>
+						</div>
+					</div>
+            </div>        
+            </form> 	   
+            </div>
+            <iframe name="filedown" style="display:none"></iframe>
+	
+		<div class="layer-favorite js-layer-favorite">
+		 	관심대학에 추가 되었습니다.
+		</div>
+	</div>
+	
+	
+		
+	
+
+
+
+
+
+
+
+
+
+
+<!--2026.03.10 김여정 수정. 박기일선생님 요청으로 공시지침서 팝업추가  -->
+<script type="text/javascript">
+function openToastEbook() {
+    var ebookUrl 	 = "/resources/ebook/index.html";    
+    var screenWidth  = window.screen.width;
+    var screenHeight = window.screen.height;
+    
+    // 팝업 창 설정
+	var specs = "width=1800, height=950, top=0, left=0, resizable=yes, scrollbars=yes";    
+	window.open(ebookUrl, "ToastEbookPopup", specs);
+}
+</script>
+
+
+ 		<div class="footer-wrap">
+ 			<!-- 2022.12.27 김태욱 추가 - 슬라이드 재생 정지 버튼 추가 -->
+ 			<div class="family-site-btn-wrap">
+				<button type="button" class="swiper-button-prev btn-family-nav">이전</button><!--
+				--><button type="button" class="family-btn-pause btn-family-nav">재생/정지</button><!--
+				--><button type="button" class="swiper-button-next btn-family-nav">다음</button>
+			</div>
+ 			
+            <div class="family-site-wrap">
+				<div class="inner-wrap">
+					<div class="family-site-wrap-inner">
+						<div class="swiper-container">
+							<ul class="family-site-list swiper-wrapper">
+								<li class="swiper-slide"><a href="http://www.kcue.or.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_01.png" alt="한국대학교육협의회"></a></li>
+								<li class="swiper-slide"><a href="http://www.kcce.or.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_02.png" alt="한국전문대학교육협의회"></a></li>
+								<li class="swiper-slide"><a href="https://www.kedi.re.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_03.png" alt="한국교육개발원"></a></li>
+								<li class="swiper-slide"><a href="http://www.keris.or.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_04.png" alt="한국교육학술정보원"></a></li>
+								<li class="swiper-slide"><a href="http://e-childschoolinfo.moe.go.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_05.png" alt="유치원알리미"></a></li>
+								<li class="swiper-slide"><a href="https://www.schoolinfo.go.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_06.png" alt="학교알리미"></a></li>
+								<li class="swiper-slide"><a href="https://www.moe.go.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_07.png" alt="교육부"></a></li>
+								<!--2023.02.17김여정 수정  SR4181 요청으로 한국교육시설안전원 링크수정  -->
+								<li class="swiper-slide"><a href="https://www.koies.or.kr/index" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_15.png" alt="한국교육시설안전원"></a></li>
+								<!--2026.03.04 김여정 수정  한국사학진흥재단 링크수정 -->
+								<li class="swiper-slide"><a href="https://www.kasfo.or.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_09.png" alt="한국사학진흥재단"></a></li>
+								<li class="swiper-slide"><a href="http://www.nrf.re.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_10.png" alt="한국연구재단"></a></li>
+								<li class="swiper-slide"><a href="http://www.kosaf.go.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_11.png" alt="한국장학재단"></a></li>
+								<li class="swiper-slide"><a href="http://eduinfo.go.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_12.png" alt="지방교육재정알리미"></a></li>
+								<!-- <li class="swiper-slide"><a href="" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_13.png" alt="한국전문대학교육협의회"></a></li> -->
+								<!-- 2020.07.07 한지한 수정 SR2933 요청으로 국가연구안전관리본부를 하단 유관기관 배너에 추가함 
+									 2020.07.10 김수진 수정 SR2937 요청으로 링크 수정함
+									 2021.08.03 박수경 수정 SR3539 요청으로 어디가를 하단 유관기관 배너에 추가함 
+								<li class="swiper-slide"><a href="https://labs.go.kr/brdartcl/boardarticleView.do?brd_id=BDIDX_XO25aGt4j5e6pz1Af94m67&cont_idx=382&menu_nix=1Ml3W4pu" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_14.png" alt="국가연구안전관리본부"></a></li> -->
+								<li class="swiper-slide"><a href="https://youtu.be/PJwrZGqtqXY" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_14.png" alt="국가연구안전관리본부"></a></li>
+					            <li class="swiper-slide"><a href="http://www.adiga.kr" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_16.png" alt="어디가포털"></a></li>
+					            <!--2023.02.17 김여정 수정  SR4181 요청으로 국가평생교육진흥원,학교안전공개중앙회를 하단 유관기관 배너에 추가  -->
+					            <li class="swiper-slide"><a href="https://www.nile.or.kr/index.jsp" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_17.png" alt="국가평생교육진흥원"></a></li>
+								<li class="swiper-slide"><a href="https://www.ssif.or.kr/" target="_blank" ><img src="/resources/images/common/comm_footer_family_site_18.png" alt="학교안전공개중앙회"></a></li>
+							</ul>
+						</div>
+						<!-- 
+						<button type="button" class="swiper-button-prev btn-family-nav">이전</button>
+						<button type="button" class="swiper-button-next btn-family-nav">다음</button>
+					     -->
+					</div>
+                </div>
+            </div>
+              	
+              	
+              	
+              	
+              		
+              	 
+            <div class="footer-inner-wrap">
+                <div class="inner-wrap">
+                    <div class="left-wrap">
+                    <div class="footer-mark-wrap">
+						<ul class="footer-mark-list">
+							<li><a href="https://www.youtube.com/channel/UC1sCmCr9EJ_HgBV_YdA5A7g" target="_blank"><img src="/resources/images/common/comm_footer_mark_01.jpg" alt="YouTube"></a></li>
+							<li><a href="https://www.facebook.com/academyinfo2008/" target="_blank"><img src="/resources/images/common/comm_footer_mark_02.jpg" alt="facebook"></a></li>
+							<li><a href="https://www.instagram.com/academyinfo/" target="_blank"><img src="/resources/images/common/comm_footer_mark_03.jpg" alt="Instagram"></a></li>
+						</ul>
+					</div>
+                    
+                    	
+	                        <div class="footer-link-wrap">
+	                            <ul class="footer-link-list">
+	                                <li ><a href="/footer/footer1520/footer.do">이용약관</a></li>
+	                                <!-- 2024.02.07.권혜진 수정.SR4513.개인정보처리방침 변경 -->
+	                                <li ><a href="/footer/footer1530/footer.do"><b style="color : #0900FF;">개인정보 처리방침</b></a></li>
+	                                <li ><a href="/footer/footer1560/footer.do">공공데이터이용정책</a></li>
+	<!--                                 <li><a href="">Contact Us</a></li>-->
+									<li  ><a href="/footer/footer1510/footer.do">오시는길</a></li>
+									<li  ><a href="/footer/footer0800/footer.do">사이트맵</a></li>
+									<li  ><a href="/brd/brd0540/comfirm.do">신고센터</a></li>
+									<li  ><a href="/brd/brd0580/custFeedbckRegForm.do">수요자의견접수</a></li>										
+									<li  ><a href="/brd/brd0620/selectListLink.do">설문조사</a></li>                
+									<li><a href="javascript:void(0);" onclick="openToastEbook();" style="cursor:pointer;"><b style="color : #0900FF;">공시지침</b></a></li>	                            
+								</ul>
+	                        </div>
+                    	
+                    	
+                    	    
+                        <div class="copyright-wrap">
+                            <ul class="copyright-list">
+                                <li>대학알리미&nbsp;&nbsp;&nbsp;서울특별시 금천구 서부샛길 606 (가산동, 대성디폴리스 A동, 22~23층) (우) 08504</li>
+                                <li class="eng">Tel : 02.6919.3881&nbsp;&nbsp;&nbsp;&nbsp;Fax : 02.6919.3899&nbsp;&nbsp;&nbsp;&nbsp;Email : open@kcue.or.kr</li>
+                                <li>Copyright@한국대학교육협의회(대학정보공시센터) All Rights Reserved.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="right-wrap">
+                    	
+                        	
+                        	
+                        		<a href="/login/login0830/doInit.do" class="btn-login">업무담당자 로그인</a>
+                        	
+                        
+                        <div>
+                            <ul class="ci-list">
+                                <li><img src="/resources/images/common/comm_footer_moe.png" alt="교육부"></li>
+                                <li><img src="/resources/images/common/comm_footer_ci02.png" alt="한국대학교육협의회"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+	</div>
+</body>
+</html>

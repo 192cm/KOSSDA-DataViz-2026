@@ -1,0 +1,15 @@
+department_name,department_name_normalized,major_group,mid_major_group,small_major_group,mapping_confidence,mapping_source_count,note
+군사학과,군사학과,인문사회계열,사회과학,군사・국방・안보,1.0,0,manual override
+국제학부,국제학부,인문사회계열,사회과학,국제학,1.0,0,manual override
+문예창작과,문예창작과,인문사회계열,언어・문학,N.C.E.,1.0,0,manual override
+문예창작학과,문예창작학과,인문사회계열,언어・문학,N.C.E.,1.0,0,manual override
+보건행정학과,보건행정학과,자연과학계열,보건,보건관리,1.0,0,manual override
+뷰티디자인학과,뷰티디자인학과,예체능계열,N.C.E,뷰티아트,1.0,0,manual override
+뷰티산업학과,뷰티산업학과,예체능계열,N.C.E,뷰티아트,1.0,0,manual override
+응용통계학과,응용통계학과,자연과학계열,수학・물리・천문・지구,통계학,1.0,0,manual override
+응용화학과,응용화학과,자연과학계열,화학・생명과학・환경,화학,1.0,0,manual override
+제약공학과,제약공학과,공학계열,N.C.E,N.C.E.,1.0,0,manual override
+패션디자인학과,패션디자인학과,예체능계열,미술,디자인,1.0,0,manual override
+패션산업학과,패션산업학과,예체능계열,미술,디자인,1.0,0,manual override
+해양경찰학과,해양경찰학과,인문사회계열,사회과학,행정학,1.0,0,manual override
+항공운항학과,항공운항학과,공학계열,기계,항공・우주공학,1.0,0,manual override

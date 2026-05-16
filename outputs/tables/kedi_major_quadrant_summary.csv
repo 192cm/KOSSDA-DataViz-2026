@@ -1,0 +1,6 @@
+﻿group_name,group_type,department_count,graduates,employed,continuing_education,graduate_school_continuing,employment_target,employment_rate,continuing_education_rate,graduate_school_rate,quadrant
+공학계열,major_group,3557,164061,98835,16149,13361,140672,70.26,9.84,8.14,전문성 투자형
+자연과학계열,major_group,2228,119303,77144,9836,7634,105634,73.03,8.24,6.4,전문성 투자형
+의학계열,major_group,45,7547,5218,171,166,6566,79.47,2.27,2.2,즉시 취업형
+예체능계열,major_group,1989,68670,37499,4632,2243,56925,65.87,6.75,3.27,취업 유예 의심형
+인문사회계열,major_group,4775,255922,146254,11789,7094,216592,67.53,4.61,2.77,취약 진로형

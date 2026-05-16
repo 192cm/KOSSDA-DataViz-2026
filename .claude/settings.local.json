@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude whoami *)",
+      "Bash(claude config *)",
+      "PowerShell(claude whoami)",
+      "PowerShell(claude config list)"
+    ]
+  }
+}
