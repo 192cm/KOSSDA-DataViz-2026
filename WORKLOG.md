@@ -2,238 +2,271 @@
 
 ## Project
 
-KOSSDA 대학생 데이터 시각화 공모전 2026 준비 프로젝트.
+KOSSDA 데이터 시각화 공모전 2026 준비 프로젝트.
 
-목표는 한국 사회의 중요한 변화를 데이터 기반 질문으로 포착하고, KOSSDA 데이터 1건 이상과 외부 2차 데이터를 결합해 PPT 10장 이내의 설득력 있는 데이터 시각화 결과물을 만드는 것이다.
+핵심 질문:
+
+- 대학원 진학은 성장의 선택일까, 취업 유예의 선택일까
+
+분석 프레임:
+
+- KEDI는 전공별 실제 취업률·대학원진학률 분포를 보여준다.
+- KGSS는 노동시장 안정성, 교육·공정성, 성공 경로에 대한 인식을 보여준다.
+- 두 데이터를 개인 수준으로 결합하지 않고, 현상과 인식의 구조를 함께 읽는다.
 
 ## Current Status
 
-현재까지 완료된 작업:
+현재 기준으로 발표 제작에 직접 필요한 산출물은 최신화 완료 상태다.
 
-- `Step1_KOSSDA_핵심분석_및_타겟팅.md` 작성 완료
-  - 공모전 요강, 심사 기준, 데이터 조건, 차별화 전략 정리
-  - 핵심 전략: KOSSDA/SRC 조사 데이터를 중심축으로 두고 외부 데이터는 보강 근거로 활용
-  - AI 활용은 출품작의 전면 키워드가 아니라 데이터 탐색, 변수 매칭, 해석 검증, 시각화 QA용 내부 생산성 도구로 사용
-- `Step2_주제선정.md` 작성 완료
-  - 최종 주제 선정 완료
-  - 최종 질문: "대학원 진학은 성장의 선택인가, 취업 유예의 선택인가?"
-  - 대학원 진학률 증가를 고학력화, 전문성 투자, 취업 유예, 학력 인플레이션의 관점에서 분석하는 방향으로 확정
-- `Step3_데이터수집_및_분석설계.md` 작성 완료
-  - 실제 데이터 수집 경로와 공식 출처 정리
-  - KEDI 학과별 졸업 후 상황 CSV를 주 데이터로 확정
-  - KGSS 2003-2025 누적자료를 KOSSDA 연결 데이터로 배치
-  - 취업률, 전체진학률, 대학원진학률 계산식과 4분면 유형 분류 기준 정리
-  - PPT 10장 상세 스토리보드 초안 작성
-- 분석용 기본 폴더 구조 생성 완료
-  - `data/raw`, `data/processed`, `notebooks`, `scripts`, `outputs/charts`, `outputs/tables`, `slides`
-  - 각 빈 폴더는 Git 추적을 위해 `.gitkeep` 포함
-- `Step4_KEDI_원자료처리_및_1차분석.md` 작성 완료
-  - conda 환경 `kossda-dataviz` 생성
-  - `requirements.txt` 작성 및 패키지 설치
-  - KEDI 학과별 졸업 후 상황 CSV 원자료 확보
-  - 최신 2026-01-21 등록본 다운로드, 원자료 조사기준일은 2024-12-31
-  - 실제 컬럼명 검증
-  - `scripts/prepare_kedi.py`를 pandas/matplotlib/seaborn 기반으로 리팩터링 및 실행
-  - 학과별 지표 CSV, 단과대학명 기준 4분면 요약표, SVG 차트 초안 생성
-  - 대학알리미 학과 리스트 XLSX 확보
-  - `scripts/build_major_mapping.py`로 학과명 기준 전공계열 매핑 후보 사전 생성
-  - `prepare_kedi.py`에 전공계열 매핑 옵션 추가
-  - 전공계열 기준 4분면 요약표와 SVG 차트 초안 생성
-  - 학과명 별칭 기반 fallback 매핑 추가로 커버리지 개선
+완료된 핵심 작업:
 
-## Final Topic
+- KEDI 전처리 완료
+- 전공계열 매핑 완료
+  - 전체 학과 `12,989`
+  - 매핑 학과 `12,594`
+  - 매핑 커버리지 `96.96%`
+  - `college_department_exact 8,474`
+  - `exact 4,000`
+  - `manual 114`
+  - `alias 6`
+  - `unmapped 395`
+- KEDI 발표용 차트 재디자인 완료
+  - `outputs/charts/kedi_college_quadrant.svg`
+  - `outputs/charts/kedi_major_quadrant.svg`
+  - `outputs/charts/kedi_major_mapping_methods.svg`
+- KGSS 추출 및 가용성 재정리 완료
+  - 결측/비대상 코드 `-1~-9`를 유효응답에서 제외
+  - `outputs/tables/kgss_variable_availability.csv`
+  - `outputs/tables/kgss_variable_availability_by_year.csv`
+- KGSS 차트 3종 재정의 및 재생성 완료
+  - `kgss_job_preference_trends.svg`
+    - 기존 `RSECJOB/RHINC/RPROMOTN` 중심 해석에서 철수
+    - `WGSTAB` 기반 장기 시계열로 재정의
+  - `kgss_education_fairness_trends.svg`
+    - `GOODSCHL/UNIVEQUL` 2시점 한계를 인정
+    - `EQEDUC`, `FAIR`, `GOVEQINC/GOVEQINC23` 기반 장기 시계열로 재정의
+  - `kgss_success_path_trends.svg`
+    - `2009, 2014, 2021, 2023` 반복 관측 파동 비교 차트로 명시
+- 발표 문서 최신화 완료
+  - `slides/slide_outline.md`
+  - `slides/slide_script.md`
+  - `slides/ppt_handoff.md`
+  - `outputs/tables/kgss_ppt_chart_selection.csv`
+- 프로젝트 문서 최신화 완료
+  - `README.md`
+  - `docs/steps/Step5_KGSS_변수확정_및_KOSSDA분석설계.md`
+  - `docs/steps/Step6_PPT_스토리라인_초안.md`
+  - `docs/steps/Step7_KGSS_원자료확보_및_추출준비.md`
 
-**대학원 진학은 성장의 선택인가, 취업 유예의 선택인가?**
+## Current KGSS Interpretation
 
-핵심 분석 질문:
+### 1. Labor-market stability
 
-- 대학원 진학률 증가는 전문성 강화를 위한 합리적 투자일까?
-- 아니면 청년 취업난과 노동시장 진입 지연 속에서 나타나는 취업 유예 전략일까?
-- 전공계열, 취업률, 학력 프리미엄, 청년고용 지표, 사회 인식 데이터에 따라 대학원 진학의 의미가 어떻게 달라질까?
+메인 차트:
 
-이 주제는 대학원 진학을 긍정 또는 부정으로 단정하지 않는다. 전공과 노동시장 조건에 따라 "전문성 투자형"과 "취업 유예 의심형"을 구분하는 것이 핵심이다.
+- `outputs/charts/kgss_job_preference_trends.svg`
+
+현재 해석:
+
+- 이 차트는 더 이상 “좋은 일자리 기준 일반” 차트가 아니다.
+- `WGSTAB` 기준의 노동시장 안정성 인식 장기 시계열이다.
+- usable years:
+  - `2003, 2004, 2006-2014, 2016, 2018, 2021, 2023`
+- 대체로 긍정 응답은 `82~89%` 범위다.
+
+### 2. Education and fairness
+
+메인 차트:
+
+- `outputs/charts/kgss_education_fairness_trends.svg`
+
+현재 해석:
+
+- 이 차트는 더 이상 `GOODSCHL/UNIVEQUL` 단일 문항 추세 차트가 아니다.
+- 교육·공정성 인식 장기 시계열이다.
+- 사용 변수:
+  - `EQEDUC`
+  - `FAIR`
+  - `GOVEQINC`
+  - `GOVEQINC23`
+
+중요한 사실:
+
+- `GOODSCHL` 유효연도는 `2009, 2014`뿐이다.
+- `UNIVEQUL` 유효연도도 `2009, 2014`뿐이다.
+- 따라서 이 둘은 메인 장기 추세 차트에서 제외했다.
+
+### 3. Success path
+
+메인 차트:
+
+- `outputs/charts/kgss_success_path_trends.svg`
+
+현재 해석:
+
+- 이 차트는 연간 장기 추세가 아니다.
+- 반복 관측 파동 비교 차트다.
+- 사용 변수:
+  - `SUCDEFRT`
+  - `SUCDKNOW`
+  - `SUCDPOL`
+- usable waves:
+  - `2009, 2014, 2021, 2023`
+
+보조 해석:
+
+- `노력`과 `능력` 중요도는 높게 유지된다.
+- `정치적 연줄`도 완전히 배제되지는 않는다.
 
 ## Key Files
 
-- `Step1_KOSSDA_핵심분석_및_타겟팅.md`
-  - 공모전 분석, 심사위원 관점, 전략 문서
-- `Step2_주제선정.md`
-  - 최종 주제, 가설, 데이터 설계, 분석 프레임, 시각화 아이디어
-- `Step3_데이터수집_및_분석설계.md`
-  - 데이터 출처, 변수 후보, 계산식, 분석 파이프라인, PPT 스토리보드
-- `Step4_KEDI_원자료처리_및_1차분석.md`
-  - KEDI 원자료 확보, 실제 컬럼 검증, 처리 스크립트, 1차 산출물 요약
-- `scripts/prepare_kedi.py`
-  - pandas 기반 KEDI 원자료 처리 스크립트
-  - 취업률, 전체진학률, 대학원진학률 계산
-  - 단과대학명 기준 4분면 요약표와 SVG 차트 생성
-  - 선택적 전공계열 매핑 병합 지원
+분석 스크립트:
+
 - `scripts/build_major_mapping.py`
-  - 대학알리미 XLSX에서 학과명 기준 전공계열 매핑 후보 사전 생성
-  - alias 기반 fallback 매핑 사전 생성
-- `requirements.txt`
-  - conda 환경 `kossda-dataviz`에 설치한 분석 패키지 목록
-- `data/raw/kedi_department_outcomes_2022-12-31.csv`
-  - 이전 검증용 KEDI 학과별 졸업 후 상황 원자료, CP949 인코딩
-- `data/raw/kedi_department_outcomes_2026-01-21.csv`
-  - 최신 KEDI 학과별 졸업 후 상황 원자료, CP949 인코딩
-  - 등록일 2026-01-21, 조사기준일 2024-12-31, 12,989행
-- `data/processed/kedi_department_metrics.csv`
-  - 최신본 기준 학과별 계산 지표, 12,989행
-- `data/raw/academyinfo_department_list_2024-10-07.xlsx`
-  - 대학알리미 학교별 학부/과(전공) 리스트 원자료
-- `data/processed/academyinfo_department_major_mapping_all.csv`
-  - 학과명 기준 전공계열 매핑 후보 전체 사전, 20,257행
-- `data/processed/academyinfo_department_major_mapping_reliable.csv`
-  - 신뢰도 기준 적용 전공계열 매핑 사전, 1,979행
-- `data/processed/academyinfo_department_major_mapping_alias.csv`
-  - alias 기반 fallback 매핑 사전, 1,654행
-- `outputs/tables/kedi_college_quadrant_summary.csv`
-  - 최신본 기준 단과대학명 4분면 요약표, 381행
+- `scripts/prepare_kedi.py`
+- `scripts/prepare_mapping_chart.py`
+- `scripts/prepare_kgss.py`
+- `scripts/prepare_kgss_charts.py`
+- `scripts/chart_style.py`
+
+발표용 문서:
+
+- `slides/slide_outline.md`
+- `slides/slide_script.md`
+- `slides/ppt_handoff.md`
+
+핵심 산출물:
+
 - `outputs/charts/kedi_college_quadrant.svg`
-  - 최신본 기준 단과대학명 4분면 차트 초안
-- `outputs/tables/kedi_major_quadrant_summary.csv`
-  - 전공계열 기준 4분면 요약표, 5행
 - `outputs/charts/kedi_major_quadrant.svg`
-  - 전공계열 기준 4분면 차트 초안
-- `.claude/settings.local.json`
-  - Claude 로컬 권한 설정 파일
+- `outputs/charts/kedi_major_mapping_methods.svg`
+- `outputs/charts/kgss_job_preference_trends.svg`
+- `outputs/charts/kgss_education_fairness_trends.svg`
+- `outputs/charts/kgss_success_path_trends.svg`
+- `outputs/tables/kgss_variable_availability.csv`
+- `outputs/tables/kgss_variable_availability_by_year.csv`
+- `outputs/tables/kgss_ppt_chart_selection.csv`
 
-참고: IDE에는 `Step2_개인주제_대학원진학률_분석.md`, `Step2_주제선정_후보리스트.md`가 열려 있는 것으로 보이지만, 현재 작업 디렉터리에는 해당 파일들이 없고 `Step2_주제선정.md`만 존재한다.
+## Commands
 
-## Important Decisions
+KEDI 재생성:
 
-- 최종 주제는 대학원 진학률 분석으로 확정한다.
-- 자극적인 표현인 "도피", "대학원 도피", "스펙 쌓기용 대학원"은 피한다.
-- 최종 산출물에서는 "취업 유예", "노동시장 진입 지연", "전략적 진학", "구조적 압박" 같은 균형 잡힌 표현을 사용한다.
-- KEDI/교육부 행정통계는 진학률과 취업률이라는 현상 측정에 사용한다.
-- KOSSDA/KGSS 데이터는 사회 인식, 교육 기대, 직업 안정성 선호, 계층 이동 가능성 인식 등 배경 설명에 사용한다.
-- PPT에서는 KOSSDA 분석 장을 최소 2장 이상 확보해 KOSSDA 중심성이 약해 보이지 않도록 한다.
-- 핵심 시각화는 전공계열별 취업률-진학률 4분면이다.
-
-## Candidate Data
-
-중심 데이터:
-
-- 교육부·한국교육개발원 고등교육기관 졸업자 취업통계조사 보도자료
-- 한국교육개발원 고등교육기관 졸업자 학과별 졸업 후 상황 공공데이터
-  - 공공데이터포털: https://www.data.go.kr/data/15042211/fileData.do
-  - 주 분석용 CSV
-  - 핵심 컬럼: 졸업자, 취업자 구성 항목, 진학자, 국내/국외 대학원 진학자, 입대자, 취업불가능자, 외국인유학생, 제외인정자
-
-KOSSDA 연결 데이터:
-
-- 한국종합사회조사(KGSS) 누적자료
-  - KOSSDA 2003-2025 누적자료: https://kossda.snu.ac.kr/handle/20.500.12236/32054
-- KGSS 노동지향, 일자리 선택, 불평등, 공정성, 교육 기회, 계층 이동 관련 변수
-
-외부 보강 데이터:
-
-- KOSIS 청년실업률
-- KOSIS 청년 고용률
-- 임금근로자 학력별 임금
-- 산업별 석·박사 인력 수요
-- 대학알리미 전공별 졸업 후 진로 현황
-- 고용노동부 직종별 구인·구직 데이터
-
-## Analysis Frame
-
-1. 전공계열별 진학률-취업률 4분면
-   - 취업률 높음 + 진학률 높음: 전문성 투자형
-   - 취업률 높음 + 진학률 낮음: 즉시 취업형
-   - 취업률 낮음 + 진학률 높음: 취업 유예 의심형
-   - 취업률 낮음 + 진학률 낮음: 취약 진로형
-   - 현재 1차 구현은 단과대학명 기준과 학과명 기반 전공계열 매핑 기준을 모두 생성한다.
-   - 전공계열 매핑은 5,597 / 12,989행까지 올라왔지만 아직 커버리지가 낮다.
-   - exact 매핑 4,000행, alias fallback 매핑 1,597행
-
-2. 진학률 증가와 청년고용 지표의 동조성
-   - 연도별 대학원 진학률, 청년실업률, 청년고용률 비교
-   - 인과관계로 단정하지 않고 동조 패턴으로 해석
-
-3. 학력 프리미엄과 진학 선택의 관계
-   - 학사, 석사, 박사 간 취업률 또는 임금 격차 비교
-   - 학력 프리미엄이 큰 분야에서는 전문성 투자 가설 강화
-   - 프리미엄이 약한데 진학률이 높으면 취업 유예 또는 학력 인플레이션 가능성 검토
-
-4. KOSSDA 인식 데이터와 연결
-   - 교육이 성공에 중요하다는 인식
-   - 직업 안정성 선호
-   - 계층 상승 가능성 인식
-   - 공정성 및 교육 기회 인식
-
-## PPT Draft Structure
-
-현재 구상:
-
-1. 질문 제시: "대학원 진학은 성장의 선택인가, 취업 유예의 선택인가?"
-2. 전체 추세: 고등교육기관 졸업자의 취업률과 진학률 변화
-3. 데이터와 분석 설계: KEDI + KOSSDA + KOSIS 연결
-4. 계열별 4분면: 취업률 x 진학률
-5. 전공별 진학률 상승 heatmap
-6. 학력 프리미엄 비교
-7. KOSSDA 인식 데이터: 교육, 직업 안정성, 계층 이동 인식
-8. 유형별 해석: 전문성 투자형, 즉시 취업형, 취업 유예 의심형, 취약 진로형
-9. 한계와 반론 대응
-10. 결론 및 정책/사회적 시사점
-
-## Next Steps
-
-1. 남은 상위 미매핑 학과에 대해 수작업 보정용 매핑 테이블을 추가할지 결정한다.
-2. KOSSDA/KGSS 2003-2025 코드북에서 교육, 직업 안정성, 계층 이동, 공정성 관련 실제 변수명을 확정한다.
-3. `slides`에 PPT 10장 상세 원고 또는 목차 파일을 만든다.
-
-## Commands And Repo Notes
-
-최근 확인한 상태:
-
-- `git status --short` 기준으로 아직 추적되지 않은 파일들이 있다.
-- `.claude/`, `WORKLOG.md`, Step 문서들, 분석용 폴더, KEDI 원자료/처리 산출물들이 untracked 상태로 보인다.
-- `git status` 실행 시 `C:\Users\kyle0/.config/git/ignore` 접근 권한 경고가 표시된다. 작업에는 큰 문제는 없지만, 전역 git ignore 파일 권한 문제일 수 있다.
-
-다음 AI 에이전트에게:
-
-- 작업 전 `git status --short`를 먼저 확인한다.
-- 기존 문서를 함부로 삭제하거나 되돌리지 않는다.
-- 새 분석 문서는 기존 Step 번호 체계를 이어서 만든다.
-- 파일명은 한글을 유지해도 되지만, 코드/데이터 폴더는 ASCII 이름을 권장한다.
-
-## Suggested Folder Structure
-
-아래 구조를 생성했다.
-
-```text
-data/
-  raw/
-  processed/
-notebooks/
-scripts/
-outputs/
-  charts/
-  tables/
-slides/
+```powershell
+C:\Users\kyle0\miniconda3\envs\kossda-dataviz\python.exe .\scripts\prepare_kedi.py
+C:\Users\kyle0\miniconda3\envs\kossda-dataviz\python.exe .\scripts\prepare_mapping_chart.py
 ```
 
-## Recommended Prompt For Another AI
+KGSS 가용성 및 차트 재생성:
 
-```text
-WORKLOG.md를 먼저 읽고 현재 프로젝트 맥락을 이어서 작업해줘.
-기존 변경사항은 되돌리지 말고, 먼저 git status를 확인해줘.
-현재 목표는 KOSSDA 대학생 데이터 시각화 공모전 2026의 대학원 진학률 주제를 바탕으로 데이터 수집 경로, 변수 후보, 분석 설계, PPT 10장 구성을 구체화하는 거야.
-지금은 Step4까지 작성되어 있고 KEDI 2026-01-21 등록본(조사기준일 2024-12-31) 기준 1차 처리 산출물이 생성되어 있어.
-conda 환경은 `kossda-dataviz`이고, `requirements.txt` 패키지는 설치 완료됐어.
-전공계열 매핑 자료 확보와 `prepare_kedi.py` 매핑 옵션 추가는 끝났다.
-자동 매핑 기준 커버리지는 43.09%까지 올랐다.
-다음 작업은 남은 미매핑 상위 학과 수작업 보정 여부 결정, KGSS 코드북 변수 확정, PPT 원고 초안 작성이야.
+```powershell
+C:\Users\kyle0\miniconda3\envs\kossda-dataviz\python.exe .\scripts\prepare_kgss.py
+C:\Users\kyle0\miniconda3\envs\kossda-dataviz\python.exe .\scripts\prepare_kgss_charts.py
 ```
-## Update 2026-05-17
 
-- `scripts/prepare_kedi.py`에 2단계 매핑 fallback을 추가했다.
-- KEDI 원자료에 `학교명`이 없어 `학교명 + 학과명` exact는 불가능하므로 `단과대학명 + 학과명` exact를 최우선 매핑으로 사용한다.
-- `academyinfo_college_department_major_mapping_reliable.csv`를 추가해 `단과대학명 + 학과명` exact 매핑을 분리했다.
-- `academyinfo_department_major_mapping_all.csv`에서는 `mapping_confidence >= 0.8`인 학과명에 한해 대계열 fallback만 허용한다.
-- `data/processed/academyinfo_department_major_mapping_manual.csv`를 추가해 명확한 학과명만 수작업 보정한다.
-- KEDI 재처리 결과 전공계열 매핑 커버리지는 `12,594 / 12,989 (96.95%)`까지 상승했다.
-- 현재 method 분포는 `college_department_exact 8,474`, `exact 4,000`, `manual 114`, `alias 6`, `unmapped 395`이다.
-- `major_group_dominant` 단계는 이번 데이터에서는 추가 매핑을 만들지 못했다. 남은 395건은 `식품공학과`, `생명공학과`, `자유전공학부`, `심리치료학과`처럼 끝까지 애매한 조합이다.
-- 다음 우선 작업은 KGSS 코드북 변수 확정과 `Step5` 문서 초안 작성이다.
+## Remaining Work
+
+직접적인 분석 수정, 차트 생성, 발표 자동 생성까지 완료된 상태다.
+
+우선순위:
+
+1. `outputs/presentations/kossda_dataviz_2026_structural_paths_final.pptx` 최종 수동 검토
+2. 심사 피드백이 생기면 `slides/*`, `slides/presentation/*`, `WORKLOG.md`에만 최소 범위 반영
+3. 제출본 기준 산출물 경로와 실행 절차를 `README.md`와 일치 상태로 유지
+
+### 2026-05-17 진행 메모
+
+- `slides/presentation/*.mjs` 기반 10장 발표 덱 자동 생성 경로 추가
+- 생성 스크립트: `slides/presentation/build_deck.mjs`
+- 최종 산출물: `outputs/presentations/kossda_dataviz_2026_structural_paths_final.pptx`
+- Slide 8은 "구조와 인식의 만남"으로, Slide 9는 "무엇을 보여주고 무엇을 보여주지 않는가"로 압축
+- 최종 보수 작업 완료: Slide 3, 7, 9 레이아웃 경고 해소 및 발표 문장 밀도 축소
+- 최종 QA: 전체 10장 `check_layout_quality` 경고/오류 0건 확인
+
+## Notes For Another Session
+
+다른 세션이 바로 이어받을 때 반드시 알아야 할 점:
+
+- KGSS 차트 3종은 서로 같은 종류의 시계열이 아니다.
+- `job_preference`는 사실상 `WGSTAB` 장기 시계열이다.
+- `education_fairness`는 `GOODSCHL/UNIVEQUL` 차트가 아니라 확장된 교육·공정성 인식 차트다.
+- `success_path`는 `2009, 2014, 2021, 2023` 파동 비교다.
+- `kgss_variable_availability*.csv`는 유효응답 기준으로 다시 계산되어 있으므로, 예전 문서의 “100% present” 해석을 따르면 안 된다.
+- 발표에 직접 쓰는 최신 문서는 `slides/*`와 `ppt_handoff.md`다.
+
+## 2026-05-17 비판 리뷰 후속 계획
+
+- `docs/reviews/CRITICAL_REVIEW.md`를 검토하고 다음 수정 라운드용 실행 계획으로 정리했다.
+- 1순위 수정
+  - Slide 10 결론을 "경우에 따라 다르다"에서 멈추지 말고 최소 1개의 구체 명제로 다시 쓴다.
+  - Slide 8에서 KEDI 결과 분포와 KGSS 인식 추세를 어떻게 함께 읽는지 연결 논리를 명시한다.
+  - Slide 6 문구를 수정해 `WGSTAB`가 대학원 진학 동기의 직접 측정이 아니라 노동시장 배경 인식 지표로만 읽히게 한다.
+  - `취업 유예 의심형`, `취약 진로형` 같은 사분면 명칭을 더 중립적인 용어로 교체한다.
+- 2순위 수정
+  - Slide 7에서 `success_path`와 `education_fairness`를 한 장에 둘지, 분리할지 다시 판단한다.
+  - Slide 9의 한계 설명을 압축하고, 병합 미시자료 부재·직접 동기 측정 부재·인과 주장 부재를 선명하게 적는다.
+  - 중앙값 기준 사용 이유와 최소 졸업생 수 필터 적용 범위를 문서나 각주에 남긴다.
+- 방법론 및 차트 점검
+  - `education_fairness` 차트가 교육기회, 사회 공정성, 소득재분배 선호를 과도하게 섞고 있는지 검토하고 필요하면 분리하거나 제목을 좁힌다.
+  - `GOVEQINC`와 `GOVEQINC23`를 하나의 시계열로 잇는 코드북 근거를 문서화한다.
+  - `prepare_kgss_charts.py`의 단일 최고치 주석, 종점 레이블 겹침, Y축 비교 가능성 문제를 점검한다.
+  - 성공 경로 변수의 `positive_codes = {1, 2}`는 실질적 발견이 아니라 임계값 선택이라는 점이 드러나도록 해석 문구를 조정한다.
+- 영향 파일
+  - `slides/presentation/slide-06.mjs`
+  - `slides/presentation/slide-07.mjs`
+  - `slides/presentation/slide-08.mjs`
+  - `slides/presentation/slide-09.mjs`
+  - `slides/presentation/slide-10.mjs`
+  - `scripts/prepare_kedi.py`
+  - `scripts/prepare_kgss_charts.py`
+
+## 2026-05-18 비판 리뷰 반영 내역
+
+- 1순위 수정 실제 반영 완료
+  - Slide 6에서 `WGSTAB`를 대학원 진학 동기가 아니라 취업자 기준 노동시장 안정성 배경 인식 지표로 명확히 제한했다.
+  - Slide 8에서 KEDI 결과 분포와 KGSS 배경 인식을 나란히 읽는 연결 논리를 더 구체적으로 적었다.
+  - Slide 10 결론을 "경우에 따라 다르다" 수준에서 멈추지 않고, 공학·자연과학과 인문사회·예체능의 차이를 직접 명시하는 문장으로 바꿨다.
+  - Slide 9 한계 문구를 정리해 개인 수준 동기, 인과 추정, 단정적 낙인을 보여주지 않는다는 점을 더 선명하게 적었다.
+- 슬라이드 보조 문서 동기화 완료
+  - `slides/slide_outline.md`
+  - `slides/slide_script.md`
+  - 발표 코드와 해설 문서가 같은 메시지를 유지하도록 문구를 맞췄다.
+- KEDI 사분면 명칭 중립화 완료
+  - `전문성 투자형`, `즉시 취업형`, `취업 유예 의심형`, `취약 진로형`을
+    `고취업-고진학형`, `고취업-저진학형`, `저취업-고진학형`, `저취업-저진학형`으로 교체했다.
+  - `scripts/prepare_kedi.py`에서 사분면 분류, 정렬 순서, 범례 색상 라벨을 함께 수정했다.
+  - 차트 각주에 중앙값 기준선 사용과 `min_graduates` 필터 적용 사실을 드러나게 했다.
+- KGSS 차트 해석 보정 완료
+  - `scripts/prepare_kgss_charts.py`에서 `education_fairness` 차트 제목과 각주를 개념 혼합이 드러나도록 수정했다.
+  - 다중 시리즈 차트에서 단일 최고치만 강조하던 주석을 제거했다.
+  - 종점 레이블 겹침을 줄이도록 레이블 배치 로직을 보정했다.
+  - 성공 경로 차트 각주에 `positive_codes = {1, 2}`가 임계값 선택이라는 점이 드러나도록 설명을 보강했다.
+- 산출물 재생성 완료
+  - `outputs/tables/kedi_college_quadrant_summary.csv`
+  - `outputs/tables/kedi_major_quadrant_summary.csv`
+  - `outputs/charts/kedi_college_quadrant.svg`
+  - `outputs/charts/kedi_major_quadrant.svg`
+  - `outputs/charts/kgss_job_preference_trends.svg`
+  - `outputs/charts/kgss_success_path_trends.svg`
+  - `outputs/charts/kgss_education_fairness_trends.svg`
+  - `outputs/presentations/kossda_dataviz_2026_structural_paths_final.pptx`
+- 아직 남은 항목
+  - `GOVEQINC`와 `GOVEQINC23`를 하나의 시계열로 잇는 코드북 근거 문서화
+  - `education_fairness` 차트의 완전 분리 여부 판단
+
+## 2026-05-18 KGSS 변수 정리 후속 메모
+
+- `GOVEQINC23`는 현재 권위 있는 원자료 `Eng_data_CUM0062_V3.DTA`에 존재하지 않는 별도 변수임을 확인했다.
+- 기존 `data/processed/kgss_selected_variables.csv`에 남아 있던 `GOVEQINC23`는 예전 추출 CSV를 다시 입력으로 사용하던 흐름에서 유지된 파생 컬럼으로 판단했다.
+- 이에 따라 `scripts/prepare_kgss.py`에서 `GOVEQINC23`를 제거하고, `scripts/prepare_kgss_charts.py`에서도 재분배 태도 시계열을 `GOVEQINC` 단일 변수 기준으로 수정했다.
+- `scripts/prepare_kgss.py`의 입력 파일 탐색은 하위 폴더까지 찾도록 수정했고, `Eng_data_CUM0062_V3.DTA`를 우선 선택하도록 정리했다.
+- 재생성 완료:
+  - `data/processed/kgss_selected_variables.csv`
+  - `outputs/tables/kgss_variable_availability.csv`
+  - `outputs/tables/kgss_variable_availability_by_year.csv`
+  - `outputs/tables/kgss_education_fairness_summary.csv`
+  - `outputs/charts/kgss_education_fairness_trends.svg`
+- 내부 근거 문서:
+  - `docs/reviews/KGSS_GOVEQINC_NOTE.md`
+- 판단:
+  - `education_fairness` 차트는 지금 단계에서 분리하지 않고 보조 차트로 유지한다.
+  - 대신 교육기회·사회 공정성·재분배 태도를 병치한 배경 차트라는 점을 제목과 각주에서 명시한다.

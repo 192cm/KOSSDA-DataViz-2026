@@ -11,6 +11,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
+from matplotlib.lines import Line2D
+
+from chart_style import add_header, add_quadrant_background, add_source_note, configure_theme, style_axes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,10 +109,19 @@ SUMMARY_COLUMNS = [
 ]
 
 QUADRANT_COLORS = {
-    "전문성 투자형": "#1f7a5c",
-    "즉시 취업형": "#2f5597",
-    "취업 유예 의심형": "#b35c1e",
-    "취약 진로형": "#6c757d",
+    "고취업-고진학형": "#1f7a5c",
+    "고취업-저진학형": "#2f5597",
+    "저취업-고진학형": "#b35c1e",
+    "저취업-저진학형": "#6c757d",
+}
+
+
+MAJOR_GROUP_COLORS = {
+    "공학계열": "#1f7a5c",
+    "자연과학계열": "#2f5597",
+    "의학계열": "#8e6c8a",
+    "예체능계열": "#d17a22",
+    "인문사회계열": "#6c757d",
 }
 
 
@@ -542,10 +554,10 @@ def classify_quadrants(summary: pd.DataFrame) -> pd.DataFrame:
     high_employment = summary["employment_rate"] >= employment_cutoff
     high_graduate = summary["graduate_school_rate"] >= graduate_cutoff
 
-    summary.loc[high_employment & high_graduate, "quadrant"] = "전문성 투자형"
-    summary.loc[high_employment & ~high_graduate, "quadrant"] = "즉시 취업형"
-    summary.loc[~high_employment & high_graduate, "quadrant"] = "취업 유예 의심형"
-    summary.loc[~high_employment & ~high_graduate, "quadrant"] = "취약 진로형"
+    summary.loc[high_employment & high_graduate, "quadrant"] = "고취업-고진학형"
+    summary.loc[high_employment & ~high_graduate, "quadrant"] = "고취업-저진학형"
+    summary.loc[~high_employment & high_graduate, "quadrant"] = "저취업-고진학형"
+    summary.loc[~high_employment & ~high_graduate, "quadrant"] = "저취업-저진학형"
     return summary
 
 
@@ -581,10 +593,10 @@ def build_group_summary(
 
     summary = classify_quadrants(grouped)
     quadrant_order = {
-        "전문성 투자형": 0,
-        "즉시 취업형": 1,
-        "취업 유예 의심형": 2,
-        "취약 진로형": 3,
+        "고취업-고진학형": 0,
+        "고취업-저진학형": 1,
+        "저취업-고진학형": 2,
+        "저취업-저진학형": 3,
     }
     summary["_quadrant_order"] = summary["quadrant"].map(quadrant_order)
     summary = summary.sort_values(
@@ -668,6 +680,294 @@ def write_chart(summary: pd.DataFrame, path: Path, survey_date: str, title: str,
     plt.close(fig)
 
 
+def write_department_scatter(
+    department_metrics: pd.DataFrame,
+    path: Path,
+    survey_date: str,
+    title: str,
+    subtitle: str,
+    min_graduates: int,
+) -> None:
+    scatter = department_metrics.dropna(subset=["major_group"]).copy()
+    scatter = scatter[scatter["graduates"] >= min_graduates].copy()
+    if scatter.empty:
+        return
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    plt.rcParams["font.family"] = ["Malgun Gothic", "DejaVu Sans"]
+    plt.rcParams["axes.unicode_minus"] = False
+    sns.set_theme(style="whitegrid", font="Malgun Gothic")
+
+    employment_cutoff = scatter["employment_rate"].median()
+    graduate_cutoff = scatter["graduate_school_rate"].median()
+    palette = {
+        group: MAJOR_GROUP_COLORS.get(group, "#666666")
+        for group in sorted(scatter["major_group"].dropna().unique())
+    }
+
+    fig, ax = plt.subplots(figsize=(13.5, 9))
+    sns.scatterplot(
+        data=scatter,
+        x="employment_rate",
+        y="graduate_school_rate",
+        hue="major_group",
+        size="graduates",
+        sizes=(18, 220),
+        palette=palette,
+        alpha=0.6,
+        edgecolor="none",
+        ax=ax,
+    )
+
+    ax.axvline(employment_cutoff, color="#777777", linestyle="--", linewidth=1)
+    ax.axhline(graduate_cutoff, color="#777777", linestyle="--", linewidth=1)
+    ax.set_title(title, fontsize=17, weight="bold")
+    ax.set_xlabel("취업률(%)")
+    ax.set_ylabel("대학원진학률(%)")
+    ax.text(
+        0.01,
+        0.98,
+        f"조사기준일 {survey_date} / {subtitle}",
+        transform=ax.transAxes,
+        va="top",
+        fontsize=10,
+        color="#555555",
+    )
+    ax.text(
+        employment_cutoff,
+        ax.get_ylim()[1],
+        f" 취업률 중앙값 {employment_cutoff:.1f}%",
+        va="top",
+        ha="left",
+        fontsize=9,
+        color="#555555",
+    )
+    ax.text(
+        ax.get_xlim()[0],
+        graduate_cutoff,
+        f" 대학원진학률 중앙값 {graduate_cutoff:.1f}%",
+        va="bottom",
+        ha="left",
+        fontsize=9,
+        color="#555555",
+    )
+
+    top_labels = scatter.nlargest(15, "graduates")
+    for _, row in top_labels.iterrows():
+        ax.annotate(
+            row["department_name"],
+            (row["employment_rate"], row["graduate_school_rate"]),
+            xytext=(4, 4),
+            textcoords="offset points",
+            fontsize=7,
+            color="#333333",
+        )
+
+    handles, labels = ax.get_legend_handles_labels()
+    ax.legend(handles, labels, loc="center left", bbox_to_anchor=(1.01, 0.5), frameon=False)
+    fig.tight_layout()
+    fig.savefig(path, format=path.suffix.lstrip(".") or "svg", bbox_inches="tight")
+    plt.close(fig)
+
+
+def write_chart_styled(
+    summary: pd.DataFrame,
+    path: Path,
+    survey_date: str,
+    title: str,
+    subtitle: str,
+    min_graduates: int,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    configure_theme()
+    sns.set_theme(style="white", font="Malgun Gothic")
+    if path.name == CHART_OUTPUT.name:
+        title = "KEDI 단과대학별 취업률·대학원진학률 분포"
+        subtitle = "단과대학 단위 집계"
+
+    employment_cutoff = summary["employment_rate"].median()
+    graduate_cutoff = summary["graduate_school_rate"].median()
+
+    fig, ax = plt.subplots(figsize=(13.2, 8.4))
+    sns.scatterplot(
+        data=summary,
+        x="employment_rate",
+        y="graduate_school_rate",
+        hue="quadrant",
+        size="graduates",
+        sizes=(55, 640),
+        palette=QUADRANT_COLORS,
+        alpha=0.9,
+        edgecolor="#fffdfa",
+        linewidth=1.1,
+        ax=ax,
+    )
+
+    ax.set_xlim(summary["employment_rate"].min() - 3, summary["employment_rate"].max() + 3)
+    ax.set_ylim(summary["graduate_school_rate"].min() - 2, summary["graduate_school_rate"].max() + 3)
+    add_quadrant_background(
+        ax,
+        employment_cutoff,
+        graduate_cutoff,
+        ("#e6efe7", "#e7edf7", "#f3e3d6", "#ece8e1"),
+    )
+    ax.axvline(employment_cutoff, color="#8f867b", linestyle=(0, (4, 4)), linewidth=1.15, zorder=1)
+    ax.axhline(graduate_cutoff, color="#8f867b", linestyle=(0, (4, 4)), linewidth=1.15, zorder=1)
+    style_axes(ax, y_grid=True, x_grid=True)
+    add_header(ax, title, f"조사기준 {survey_date} · {subtitle}")
+    ax.set_xlabel("취업률(%)")
+    ax.set_ylabel("대학원진학률(%)")
+    ax.text(
+        employment_cutoff,
+        ax.get_ylim()[1],
+        f" 취업률 중앙값 {employment_cutoff:.1f}%",
+        va="top",
+        ha="left",
+        fontsize=9,
+        color="#6f6860",
+    )
+    ax.text(
+        ax.get_xlim()[0],
+        graduate_cutoff,
+        f" 대학원진학률 중앙값 {graduate_cutoff:.1f}%",
+        va="bottom",
+        ha="left",
+        fontsize=9,
+        color="#6f6860",
+    )
+
+    top_labels = pd.concat(
+        [
+            summary.nlargest(8, "graduates"),
+            summary.nlargest(2, "employment_rate"),
+            summary.nlargest(2, "graduate_school_rate"),
+        ]
+    ).drop_duplicates("group_name")
+    for _, row in top_labels.iterrows():
+        ax.annotate(
+            row["group_name"],
+            (row["employment_rate"], row["graduate_school_rate"]),
+            xytext=(6, 6),
+            textcoords="offset points",
+            fontsize=8,
+            color="#2c2a28",
+            bbox={"boxstyle": "round,pad=0.15", "facecolor": "#fffdfa", "edgecolor": "none", "alpha": 0.8},
+        )
+
+    handles = [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=color, markersize=9, label=label)
+        for label, color in QUADRANT_COLORS.items()
+    ]
+    ax.legend(handles=handles, loc="upper left", ncol=2, frameon=False, bbox_to_anchor=(0, -0.14))
+    add_source_note(
+        ax,
+        f"사분면 기준선은 각 축 중앙값. 집계 그룹은 졸업자 수 {min_graduates}명 이상만 포함. 버블 크기는 졸업자 수.",
+    )
+    fig.tight_layout()
+    fig.savefig(path, format=path.suffix.lstrip(".") or "svg", bbox_inches="tight")
+    plt.close(fig)
+
+
+def write_department_scatter_styled(
+    department_metrics: pd.DataFrame,
+    path: Path,
+    survey_date: str,
+    title: str,
+    subtitle: str,
+    min_graduates: int,
+) -> None:
+    scatter = department_metrics.dropna(subset=["major_group"]).copy()
+    scatter = scatter[scatter["graduates"] >= min_graduates].copy()
+    if scatter.empty:
+        return
+    title = "KEDI 학과 단위 취업률·대학원진학률 분포"
+    subtitle = "배경은 전체 학과, 강조 색상은 규모가 큰 학과"
+
+    configure_theme()
+    sns.set_theme(style="white", font="Malgun Gothic")
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    employment_cutoff = scatter["employment_rate"].median()
+    graduate_cutoff = scatter["graduate_school_rate"].median()
+    scatter["highlight"] = scatter["graduates"] >= scatter["graduates"].quantile(0.82)
+    highlights = scatter[scatter["highlight"]].copy()
+
+    palette = {
+        group: MAJOR_GROUP_COLORS.get(group, "#666666")
+        for group in sorted(scatter["major_group"].dropna().unique())
+    }
+
+    fig, ax = plt.subplots(figsize=(13.5, 9))
+    ax.scatter(
+        scatter["employment_rate"],
+        scatter["graduate_school_rate"],
+        s=18,
+        color="#b8afa3",
+        alpha=0.28,
+        linewidths=0,
+        zorder=1,
+    )
+    sns.scatterplot(
+        data=highlights,
+        x="employment_rate",
+        y="graduate_school_rate",
+        hue="major_group",
+        size="graduates",
+        sizes=(40, 260),
+        palette=palette,
+        alpha=0.88,
+        edgecolor="#fffdfa",
+        linewidth=0.85,
+        legend=False,
+        ax=ax,
+        zorder=3,
+    )
+
+    ax.set_xlim(scatter["employment_rate"].min() - 3, scatter["employment_rate"].max() + 3)
+    ax.set_ylim(scatter["graduate_school_rate"].min() - 2, scatter["graduate_school_rate"].max() + 3)
+    add_quadrant_background(
+        ax,
+        employment_cutoff,
+        graduate_cutoff,
+        ("#e6efe7", "#e7edf7", "#f3e3d6", "#ece8e1"),
+    )
+    ax.axvline(employment_cutoff, color="#8f867b", linestyle=(0, (4, 4)), linewidth=1.0, zorder=2)
+    ax.axhline(graduate_cutoff, color="#8f867b", linestyle=(0, (4, 4)), linewidth=1.0, zorder=2)
+    style_axes(ax, y_grid=True, x_grid=True)
+    add_header(ax, title, f"조사기준 {survey_date} · {subtitle}")
+    ax.set_xlabel("취업률(%)")
+    ax.set_ylabel("대학원진학률(%)")
+
+    label_rows = pd.concat(
+        [
+            highlights.nlargest(10, "graduates"),
+            scatter.nlargest(3, "graduate_school_rate"),
+            scatter.nlargest(3, "employment_rate"),
+        ]
+    ).drop_duplicates("department_name")
+    for _, row in label_rows.iterrows():
+        ax.annotate(
+            row["department_name"],
+            (row["employment_rate"], row["graduate_school_rate"]),
+            xytext=(6, 5),
+            textcoords="offset points",
+            fontsize=7,
+            color="#2c2a28",
+            bbox={"boxstyle": "round,pad=0.15", "facecolor": "#fffdfa", "edgecolor": "none", "alpha": 0.75},
+            zorder=4,
+        )
+
+    handles = [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=color, markersize=8, label=label)
+        for label, color in palette.items()
+    ]
+    ax.legend(handles=handles, loc="upper left", ncol=3, frameon=False, bbox_to_anchor=(0, -0.14))
+    add_source_note(ax, "배경 점은 전체 학과, 강조 점은 졸업자 수 상위 18% 학과.")
+    fig.tight_layout()
+    fig.savefig(path, format=path.suffix.lstrip(".") or "svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     args = parse_args()
     raw = pd.read_csv(args.input, encoding=args.encoding)
@@ -721,22 +1021,34 @@ def main() -> None:
     args.summary_output.parent.mkdir(parents=True, exist_ok=True)
     department_metrics.to_csv(args.department_output, index=False, encoding="utf-8-sig")
     summary.to_csv(args.summary_output, index=False, encoding="utf-8-sig")
-    write_chart(
+    write_chart_styled(
         summary,
         args.chart_output,
         survey_date,
         "KEDI 단과대학별 취업률-대학원진학률 4분면",
         "단과대학명 기준 임시 집계",
+        args.min_graduates,
     )
     if major_summary is not None and not major_summary.empty:
         args.major_summary_output.parent.mkdir(parents=True, exist_ok=True)
         major_summary.to_csv(args.major_summary_output, index=False, encoding="utf-8-sig")
-        write_chart(
+        write_chart_styled(
             major_summary,
             args.major_chart_output,
             survey_date,
             "KEDI 전공계열별 취업률-대학원진학률 4분면",
             "대학알리미 학과명 기반 전공계열 매핑",
+            args.min_graduates,
+        )
+
+    if major_summary is not None and not major_summary.empty:
+        write_department_scatter_styled(
+            department_metrics,
+            args.major_chart_output,
+            survey_date,
+            "KEDI 학과 단위 취업률-대학원진학률 분포",
+            "학과 단위 분포, 색상은 전공계열",
+            args.min_graduates,
         )
 
     print(f"Input rows: {len(raw)}")
